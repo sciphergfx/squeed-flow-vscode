@@ -1,7 +1,7 @@
 import {
   FlowDiagram,
   type FlowDirection,
-  type SqueedJson,
+  type FlowDocument,
 } from "@squeed/flow-sdk";
 import { Component, useEffect, useState, type ReactNode } from "react";
 import type { ColorMode, HostMessage } from "../shared/protocol";
@@ -13,7 +13,7 @@ function initialColorMode(): ColorMode {
 }
 
 export function App() {
-  const [doc, setDoc] = useState<SqueedJson | null>(null);
+  const [doc, setDoc] = useState<FlowDocument | null>(null);
   const [title, setTitle] = useState("untitled");
   const [error, setError] = useState<string | null>(null);
   const [colorMode, setColorMode] = useState<ColorMode>(initialColorMode);

@@ -78,6 +78,7 @@ try {
   await page.locator(".flow-sdk-node").nth(4).waitFor();
   const labels = (await page.locator(".flow-sdk-node").allInnerTexts()).map((text) => text.toLowerCase());
   for (const label of ["demo", "service", "worker", "database", "notes", "alpha", "beta"])
+    if (!labels.some((text) => text.includes(label))) console.log("LABELS", JSON.stringify(labels));
     assert.ok(labels.some((text) => text.includes(label)), `Missing node "${label}"`);
   assert.ok((await page.locator(".flow-sdk-edge").count()) >= 4, "Expected hierarchy and target edges");
   assert.deepEqual(await page.evaluate(() => window.__state), { uri: "file:///demo.json" });

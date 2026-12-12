@@ -11,7 +11,7 @@ const ICON_FAMILIES = [
   "md", "fa6", "io5", "io", "ti", "go", "fi", "di", "ai", "bs", "ri", "fc", "gi",
   "hi2", "hi", "si", "sl", "im", "bi", "pi", "vsc", "tb", "tfi", "cg", "lia", "lu",
 ];
-const KEPT_ICON_FAMILIES = new Set(["pi"]);
+const KEPT_ICON_FAMILIES = new Set(["pi", "fi", "tb"]);
 
 /** @type {esbuild.Plugin} */
 const iconStubPlugin = {
